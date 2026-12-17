@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: estoque_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: estoque
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - rede_backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d estoque"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: estoque_backend
+    environment:
+      DATABASE_URL: postgresql://admin:admin123@db:5432/estoque
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - rede_backend
+      - rede_frontend
+
+  frontend:
+    image: nginx:alpine
+    container_name: estoque_frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend/index.html:/usr/share/nginx/html/index.html:ro
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    networks:
+      - rede_frontend
+
+volumes:
+  pgdata:
+
+networks:
+  rede_frontend:
+    driver: bridge
+  rede_backend:
+    driver: bridge
