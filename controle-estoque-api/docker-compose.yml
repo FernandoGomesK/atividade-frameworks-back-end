@@ -11,7 +11,7 @@ services:
     networks:
       - rede_backend
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U admin -d estoque"]
+      test: ["CMD-SHELL", "pg_isready -h localhost -U admin -d estoque"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -19,8 +19,9 @@ services:
   backend:
     build: ./backend
     container_name: estoque_backend
+    restart: on-failure
     environment:
-      DATABASE_URL: postgresql://admin:admin123@db:5432/estoque
+      DATABASE_URL: postgresql+psycopg2://admin:admin123@db:5432/estoque
     depends_on:
       db:
         condition: service_healthy

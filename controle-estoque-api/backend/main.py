@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql://admin:admin123@db:5432/estoque",
+    "postgresql+psycopg2://admin:admin123@db:5432/estoque",
 )
 
 engine = create_engine(DATABASE_URL)
@@ -42,6 +42,7 @@ class ProdutoResponse(Produto):
 app = FastAPI(
     title="API Controle de Estoque",
     description="API containerizada com FastAPI, PostgreSQL e Nginx",
+    root_path="/api",
 )
 
 
