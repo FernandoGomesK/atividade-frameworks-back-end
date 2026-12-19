@@ -29,13 +29,10 @@ services:
       - rede_frontend
 
   frontend:
-    image: nginx:alpine
+    build: ./frontend
     container_name: estoque_frontend
     ports:
       - "8080:80"
-    volumes:
-      - ./frontend/index.html:/usr/share/nginx/html/index.html:ro
-      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - backend
     networks:
