@@ -44,7 +44,7 @@ gravar os dados em um banco PostgreSQL, com persistência por volume.
 ```
 controle-estoque-api/
 ├── backend/
-│   ├── dockerfile
+│   ├── Dockerfile
 │   ├── main.py
 │   └── requirements.txt
 ├── frontend/
